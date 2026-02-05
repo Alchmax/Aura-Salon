@@ -1,0 +1,424 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    /* Color Palette */
+    --color-beige: #f5f2ed;
+    --color-warm-white: #fafafa;
+    --color-gold: #c5a059;
+    --color-gold-dark: #b08d48;
+    --color-charcoal: #2d2d2d;
+    --color-gray-light: #eeeeee;
+    --color-overlay: rgba(45, 45, 45, 0.7);
+
+    /* Typography */
+    --font-header: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing & Layout */
+    --container-width: 1200px;
+    --section-padding: 100px 5%;
+    --transition-speed: 0.5s;
+    --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-warm-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   2. NAVIGATION (Sticky & Transparent)
+   ========================================= */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 5%;
+    padding-right: 5%;
+    background-color: rgba(250, 250, 250, 0.98);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-gray-light);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-header);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--color-charcoal);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-charcoal);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition-property: color;
+    transition-duration: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--color-gold);
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: linear-gradient(var(--color-overlay), var(--color-overlay)), 
+                      url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-family: var(--font-header);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   4. BUTTONS
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-left: 35px;
+    padding-right: 35px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition-property: all;
+    transition-duration: var(--transition-speed);
+    transition-timing-function: var(--transition-curve);
+}
+
+.btn-gold {
+    background-color: var(--color-gold);
+    color: white;
+    border: 1px solid var(--color-gold);
+}
+
+.btn-gold:hover {
+    background-color: transparent;
+    color: white;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    margin-left: 15px;
+}
+
+.btn-outline:hover {
+    background-color: white;
+    color: var(--color-charcoal);
+}
+
+/* =========================================
+   5. GRID LAYOUTS (Services & Gallery)
+   ========================================= */
+.section-container {
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--section-padding);
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-header);
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+/* Service Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 30px;
+    grid-row-gap: 30px;
+}
+
+.service-card {
+    background-color: white;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid var(--color-beige);
+    transition: var(--transition-speed) var(--transition-curve);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.service-card h3 {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--color-gold);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-auto-rows: 300px;
+    grid-gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   6. CONTACT FORM
+   ========================================= */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 80px;
+    background-color: var(--color-beige);
+    padding: 60px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d1d1d1;
+    background-color: white;
+    font-family: var(--font-body);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+/* =========================================
+   7. RESPONSIVENESS (Media Queries)
+   ========================================= */
+
+/* Tablets (Max 992px) */
+@media screen and (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* Mobile Devices (Max 768px) */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide for mobile menu logic */
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-outline {
+        margin-left: 0;
+        margin-top: 15px;
+        display: block;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+/* =========================================
+   8. ANIMATIONS (JavaScript Triggered)
+   ========================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s var(--transition-curve), transform 1s var(--transition-curve);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media screen and (max-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr !important;
+        grid-gap: 40px !important;
+    }
+}
+
+/* HAMBURGER STYLING */
+.hamburger {
+    display: none; /* Hidden on desktop */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    z-index: 1001;
+}
+
+.hamburger .line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-gold);
+    transition: all 0.3s ease;
+}
+
+/* ANIMATION: Transform Hamburger into an 'X' when active */
+.hamburger.toggle .line:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+.hamburger.toggle .line:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.toggle .line:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex; /* Show icon on mobile */
+    }
+
+    .nav-links {
+        position: fixed;
+        right: 0px;
+        top: 90px; /* Below the nav bar */
+        height: calc(100vh - 90px);
+        background-color: var(--color-warm-white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        transform: translateX(100%); /* Start hidden off-screen to the right */
+        transition: transform 0.5s ease-in-out;
+        padding-top: 50px;
+        border-top: 1px solid var(--color-gray-light);
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+        opacity: 0; /* Hidden initially for fade-in effect */
+    }
+
+    /* THE TRIGGER CLASS (Added by JS) */
+    .nav-links.nav-active {
+        transform: translateX(0%);
+    }
+
+    /* FADE IN ANIMATION FOR LINKS */
+    .nav-links.nav-active li {
+        animation: navLinkFade 0.5s ease forwards 0.3s;
+    }
+}
+
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
